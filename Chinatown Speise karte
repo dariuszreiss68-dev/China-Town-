@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Chinatown Bestellsystem</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fffaf2;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      color: darkred;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #f4d7d7;
+    }
+    input[type="number"] {
+      width: 60px;
+    }
+    .total {
+      font-size: 18px;
+      font-weight: bold;
+      text-align: right;
+      margin-top: 20px;
+    }
+    .rabatt-box {
+      margin-top: 10px;
+    }
+    .endpreis {
+      font-size: 20px;
+      font-weight: bold;
+      color: darkgreen;
+      text-align: right;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chinatown Bestellsystem</h1>
+
+  <table>
+    <tr>
+      <th>Gericht</th>
+      <th>Preis</th>
+      <th>Menge</th>
+    </tr>
+    <tr>
+      <td>Frühlingsrolle</td>
+      <td>80.00 €</td>
+      <td><input type="number" min="0" value="0" data-price="80"></td>
+    </tr>
+    <tr>
+      <td>Zwiebelringe</td>
+      <td>80.00 €</td>
+      <td><input type="number" min="0" value="0" data-price="80"></td>
+    </tr>
+    <tr>
+      <td>Gebratene Ente mit Reis</td>
+      <td>80.00 €</td>
+      <td><input type="number" min="0" value="0" data-price="80"></td>
+    </tr>
+    <tr>
+      <td>Süß scharfe Suppe</td>
+      <td>70.00 €</td>
+      <td><input type="number" min="0" value="0" data-price="70"></td>
+    </tr>
+    <tr>
+      <td>Gebratene Banane mit Honig</td>
+      <td>60.00 €</td>
+      <td><input type="number" min="0" value="0" data-price="60"></td>
+    </tr>
+    <tr>
+      <td>Litschi Limonade</td>
+      <td>70.00 €</td>
+      <td><input type="number" min="0" value="0" data-price="70"></td>
+    </tr>
+    <tr>
+      <td>Ingwer Limonade</td>
+      <td>70.00 €</td>
+      <td><input type="number" min="0" value="0" data-price="70"></td>
+    </tr>
+    <tr>
+      <td>Gedämpfter Reis</td>
+      <td>70.00 €</td>
+      <td><input type="number" min="0" value="0" data-price="70"></td>
+    </tr>
+  </table>
+
+  <div class="rabatt-box">
+    <label for="rabatt">Rabatt (% von 25 bis 100): </label>
+    <input type="number" id="rabatt" value="0" min="0" max="100">
+  </div>
+
+  <div class="total" id="total">Gesamt: 0.00 €</div>
+  <div class="endpreis" id="endpreis">Endpreis: 0.00 €</div>
+
+  <script>
+    const inputs = document.querySelectorAll('input[type="number"][data-price]');
+    const rabattInput = document.getElementById('rabatt');
+    const totalEl = document.getElementById('total');
+    const endpreisEl = document.getElementById('endpreis');
+
+    function berechnen() {
+      let summe = 0;
+      inputs.forEach(input => {
+        const preis = parseFloat(input.getAttribute('data-price'));
+        const menge = parseInt(input.value) || 0;
+        summe += preis * menge;
+      });
+
+      let rabatt = parseInt(rabattInput.value) || 0;
+      if (rabatt < 0) rabatt = 0;
+      if (rabatt > 100) rabatt = 100;
+
+      const endpreis = summe - (summe * rabatt / 100);
+
+      totalEl.textContent = "Gesamt: " + summe.toFixed(2) + " €";
+      endpreisEl.textContent = "Endpreis (mit Rabatt): " + endpreis.toFixed(2) + " €";
+    }
+
+    inputs.forEach(input => input.addEventListener('input', berechnen));
+    rabattInput.addEventListener('input', berechnen);
+  </script>
+</body>
+</html>
